@@ -1,0 +1,190 @@
+/* --- Color & Style Variables --- */
+:root {
+    --bg-color: #f4f6f8;
+    --text-color: #1d2129;
+    --card-bg-color: #ffffff;
+    --input-bg-color: #e9ecef;
+    --input-border-color: #ced4da;
+    --button-bg-color: #e4e6eb;
+    --button-hover-bg: #d8dbdf;
+    --button-text-color: #050505;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --border-radius: 8px;
+}
+
+body.dark-mode {
+    --bg-color: #18191a;
+    --text-color: #e4e6eb;
+    --card-bg-color: #242526;
+    --input-bg-color: #3a3b3c;
+    --input-border-color: #4e4f50;
+    --button-bg-color: #3a3b3c;
+    --button-hover-bg: #4e4f50;
+    --button-text-color: #e4e6eb;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- General Styles --- */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    padding: 2rem 1rem; /* Add some padding for smaller screens */
+    box-sizing: border-box;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 650px; /* Increased max-width for a larger feel */
+    margin: auto; /* Center the container */
+    box-sizing: border-box;
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* --- Header --- */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+.theme-button {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--button-bg-color);
+    color: var(--button-text-color);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    overflow: hidden; /* Hide the icon that is not active */
+}
+
+.theme-button:hover {
+    background-color: var(--button-hover-bg);
+    transform: scale(1.1);
+}
+
+.theme-button svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.4s ease;
+}
+
+.sun { display: block; }
+.moon { display: none; }
+
+body.dark-mode .sun { display: none; }
+body.dark-mode .moon { display: block; }
+
+/* Animate the icon rotation on theme change */
+body.dark-mode .moon { transform: rotate(0); }
+.theme-button:active .sun { transform: rotate(90deg); }
+.theme-button:active .moon { transform: rotate(90deg); }
+
+/* --- Converter --- */
+.converter-wrapper {
+    background-color: var(--card-bg-color);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px var(--shadow-color);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+}
+
+.swap-icon-container {
+    color: var(--text-color);
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    align-self: flex-end; /* Align with the bottom of the inputs */
+    padding-bottom: 0.75rem; /* Match input padding */
+}
+
+.swap-icon-container:hover {
+    opacity: 1;
+    transform: rotate(180deg) scale(1.1);
+}
+
+.swap-icon-container svg {
+    width: 24px;
+    height: 24px;
+}
+
+.converter-group {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.input-container,
+.select-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-container {
+    flex: 2 1 0;
+}
+
+.select-container {
+    flex: 1 1 0;
+}
+
+.result-container {
+    flex-grow: 1;
+}
+
+label {
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--text-color);
+}
+
+input[type="number"],
+input[type="text"],
+select {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid var(--input-border-color);
+    border-radius: var(--border-radius);
+    background-color: var(--input-bg-color);
+    color: var(--text-color);
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+input[readonly] {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
